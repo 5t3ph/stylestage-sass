@@ -1,0 +1,68 @@
+// This styling affects the .link-github in the header
+@mixin gradient-bg($start-color, $end-color, $direction: 135deg) {
+    background: linear-gradient($direction, $start-color 40%, $end-color 100%);
+  }
+  
+  @mixin shadow-effect($color, $blur: 10px, $hover-blur: 15px) {
+    box-shadow: 3px 3px $blur rgba($color, 0.3);
+    transition: box-shadow 0.3s ease;
+  
+    &:hover {
+      box-shadow: 5px 5px $hover-blur rgba($color, 0.5);
+    }
+  }
+  
+  @mixin hover-animation($glow-color) {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle, rgba($glow-color, 0.4) 0%, transparent 70%);
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 0.4s ease;
+      z-index: 0;
+    }
+  
+    &:hover {
+      transform: translateY(-2px);
+      &::before {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+  }
+
+// Reverted container-constraints mixin (no padding)
+@mixin container-constraints {
+  width: 100%;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+// Updated container-spacing mixin (removed padding)
+@mixin container-spacing(
+  $list-item-margin: 0.5rem,
+  $blockquote-margin: 1.5rem,
+  $section-margin: var(--spacing-lg)
+) {
+  > ul:not(.features),
+  > ol {
+    > li + li {
+      margin-top: $list-item-margin;
+    }
+  }
+
+  blockquote {
+    margin: $blockquote-margin 0;
+  }
+
+  section {
+    margin-bottom: $section-margin;
+  }
+}

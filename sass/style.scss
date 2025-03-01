@@ -1,21 +1,27 @@
-@import "fonts";
+// This how the css gets compiled.
 
-// You can modify the theme directly, or override some of the variables
-// Overrides just need placed prior to the theme import
-// For example:
-// $color-primary: #3a0;
-@import "theme";
-@import "reset";
-@import "logomark";
-@import "typography";
-@import "layout";
-@import "header";
-@import "nav";
-@import "about";
-@import "guidelines";
-@import "contribute";
-@import "files";
-@import "styles";
-@import "profile";
-@import "footer";
-@import "links";
+@import "utility_styles/fonts";
+
+// These are all the global styles
+@import "global_css/theme";
+@import "global_css/reset";
+@import "global_css/mixins";
+
+// These are all the different sections of the main page
+@import "block_related_styles/logomark";
+@import "block_related_styles/about";
+@import "block_related_styles/contribute";
+@import "block_related_styles/guidelines";
+@import "block_related_styles/profile";
+@import "block_related_styles/styles";
+
+// These are all the different sections
+@import "composition_related_styles/header";
+@import "composition_related_styles/nav";
+@import "composition_related_styles/layout";
+@import "composition_related_styles/footer";
+
+// These are all the utility styles
+@import "utility_styles/typography";
+@import "utility_styles/files";
+@import "utility_styles/links";

@@ -1,0 +1,122 @@
+//setting the stage and modern css under the spotlight
+
+#about {
+  @include grid-layout(2);
+  margin-top: 20px;
+
+  .container:nth-child(2) {
+    background: none;
+    border: none;
+    box-shadow: none;
+  
+    ul {
+      @include flex-layout(row, wrap, space-around); //from mixins
+      list-style: none;
+  
+      li {
+        background-color: var(--color-background);
+        padding: 10px;
+        margin: 5px;
+        border-radius: 8px;
+        box-shadow: 5px 5px 5px 0px var(--color-primary-alt);
+      }
+    }
+  
+  }
+
+
+  .container {
+    @include flex-layout(column, nowrap, space-around, center);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px 10px 20px 20px;
+    background-color: var(--color-secondary);
+    border: 1px solid var(--color-secondary);
+    box-shadow: 10px 10px 10px 0px var(--color-primary-alt);
+    max-width: 95%;
+
+
+    h2 {
+      font-size: 60px;
+      align-content: center;
+    }
+
+    p {
+      justify-content: center;
+      align-content: center;
+      margin: 0;
+
+      a {
+        text-decoration: none;
+      }
+    }
+
+
+
+    blockquote {
+      border: 2px solid var(--color-primary-alt);
+      border-left: 5px solid var(--color-primary-alt);
+      padding: 20px;
+      margin: 20px;
+      background-color: var(--color-primary-alt);
+      border-radius: 15px;
+      box-shadow: 5px 5px 5px var(--color-primary);
+
+      p {
+        color: var(--color-light);
+        filter: brightness(100%);
+        padding: 10px;
+        text-align: center;
+
+        a {
+          background-color: var(--color-secondary);
+          padding: 5px 10px;
+          margin: 0 5px;
+          border-radius: 5px;
+          white-space: nowrap;
+          overflow-wrap: normal;
+          display: inline-block;
+
+          &:hover {
+            color: var(--color-secondary);
+            background-color: var(--color-primary);
+          }
+        }
+
+      }
+    }
+
+    .container:nth-child(2) {
+      background: none;
+      border: none;
+      box-shadow: none;
+
+      ul {
+        @include flex-layout(row, wrap, space-around); //from mixins
+        list-style: none;
+
+        li {
+          background-color: var(--color-background);
+          padding: 10px;
+          margin: 5px;
+          border-radius: 8px;
+          box-shadow: 5px 5px 5px 0px var(--color-primary-alt);
+        }
+      }
+
+    }
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    @include grid-layout(1);
+    .container {
+      margin: 10px;
+
+      p {
+        text-align: center;
+      }
+
+    }
+  }
+
+}

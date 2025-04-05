@@ -1,0 +1,45 @@
+// Reverted container-constraints mixin (no padding)
+@mixin container-constraints {
+  width: 100%;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+// Updated container-spacing mixin (removed padding)
+@mixin container-spacing(
+  $list-item-margin: 0.5rem,
+  $blockquote-margin: 1.5rem,
+  $section-margin: var(--spacing-lg)
+) {
+  > ul:not(.features),
+  > ol {
+    > li + li {
+      margin-top: $list-item-margin;
+    }
+  }
+
+  blockquote {
+    margin: $blockquote-margin 0;
+  }
+
+  section {
+    margin-bottom: $section-margin;
+  }
+}
+
+// mixin for grid
+@mixin grid-layout($columns, $rows: auto, $gap: 0) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  grid-template-rows: $rows;
+  gap: $gap;
+}
+
+//mixin for flex
+@mixin flex-layout($direction: row, $wrap: nowrap, $justify: center, $align: center) {
+  display: flex;
+  flex-direction: $direction;
+  flex-wrap: $wrap;
+  justify-content: $justify;
+  align-items: $align;
+}

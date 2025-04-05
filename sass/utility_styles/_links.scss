@@ -1,0 +1,36 @@
+.skip-link {
+  position: absolute;
+  top: auto;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  background-color: var(--color-secondary);
+  color: #fff;
+  font-size: 1.125rem;
+  overflow: hidden;
+
+  &:focus {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    padding: 0.5em;
+  }
+}
+
+[class^="link"]:not(.link-guidelines, .link-downloadcss, .link-downloadhtml, .link-codepen) {
+  min-height: 3em;
+  background-color: var(--color-primary);
+  color: #fff;
+  box-shadow: 0.18em 0.18em var(--color-secondary);
+}
+
+
+.link-allstyles {
+  font-size: var(--font-size-h4);
+
+  @media (max-width: 400px) {
+    margin-left: 6rem;
+  }
+}

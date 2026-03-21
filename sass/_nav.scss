@@ -1,4 +1,7 @@
 nav {
+  background-color: var(--color-background);
+border-bottom: 3px solid var(--color-primary);
+padding: 0.5rem 0;
   ul {
     display: flex;
     flex-wrap: wrap;
@@ -6,30 +9,78 @@ nav {
     margin: 0;
     padding: 0;
     list-style: none;
+    li a:hover::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23000000'%3E%3Ccircle cx='20' cy='20' r='6'/%3E%3Ccircle cx='44' cy='20' r='6'/%3E%3Ccircle cx='32' cy='12' r='6'/%3E%3Cellipse cx='32' cy='38' rx='12' ry='10'/%3E%3C/g%3E%3C/svg%3E");
+    }
 
     a {
       display: inline-grid;
       padding: 0.5rem;
       color: var(--color-secondary);
       font-size: 1.25rem;
+      font-family: "Lucida Handwriting", "Papyrus", cursive;
+      font-weight: bold;
       text-decoration: none;
 
-      &::before {
-        width: 100%;
-        height: 0.33em;
-        background-color: var(--color-secondary);
-        opacity: 0.15;
+      position: relative;
+
+      &::after {
         content: "";
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translate(-50%, 10px) scale(0.6);
+
+        width: 42px;
+        height: 42px;
+
+        background-size: contain;
+        background-repeat: no-repeat;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+      }
+
+      &:hover::after {
+        opacity: 1;
+        transform: translate(-50%, -10px) scale(1.1);
+        animation: catBounce 0.4s ease;
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+      
+        width: 0%;
+        height: 3px;
+      
+        background-color: var(--color-hover);
+      
+        transition: width 0.3s ease;
       }
 
       &:hover::before,
       &:focus::before {
-        opacity: 1;
+        width: 100%;
       }
     }
 
     li {
       margin: 0.25rem;
+    }
+  }
+  @keyframes catBounce {
+    0% {
+      transform: translateX(-50%) scale(0.8);
+    }
+    60% {
+      transform: translateX(-50%) scale(1.2);
+    }
+    100% {
+      transform: translateX(-50%) scale(1.1);
     }
   }
 }
